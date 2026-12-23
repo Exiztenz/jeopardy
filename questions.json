@@ -1,0 +1,157 @@
+{
+  "title": "Jeopardy",
+  "categories": [
+    {
+      "name": "Category 1",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Example with pictures: what shape is shown?",
+          "answer": "A triangle",
+          "questionImage": "images/example.svg",
+          "answerImage": "images/example.svg"
+        },
+        {
+          "points": 200,
+          "question": "Category 1, question 2",
+          "answer": "Answer 1.2"
+        },
+        {
+          "points": 300,
+          "question": "Category 1, question 3",
+          "answer": "Answer 1.3"
+        },
+        {
+          "points": 400,
+          "question": "Category 1, question 4",
+          "answer": "Answer 1.4"
+        },
+        {
+          "points": 500,
+          "question": "Category 1, question 5",
+          "answer": "Answer 1.5"
+        }
+      ]
+    },
+    {
+      "name": "Category 2",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Category 2, question 1",
+          "answer": "Answer 2.1"
+        },
+        {
+          "points": 200,
+          "question": "Category 2, question 2",
+          "answer": "Answer 2.2"
+        },
+        {
+          "points": 300,
+          "question": "Category 2, question 3",
+          "answer": "Answer 2.3"
+        },
+        {
+          "points": 400,
+          "question": "Category 2, question 4",
+          "answer": "Answer 2.4"
+        },
+        {
+          "points": 500,
+          "question": "Category 2, question 5",
+          "answer": "Answer 2.5"
+        }
+      ]
+    },
+    {
+      "name": "Category 3",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Category 3, question 1",
+          "answer": "Answer 3.1"
+        },
+        {
+          "points": 200,
+          "question": "Category 3, question 2",
+          "answer": "Answer 3.2"
+        },
+        {
+          "points": 300,
+          "question": "Category 3, question 3",
+          "answer": "Answer 3.3"
+        },
+        {
+          "points": 400,
+          "question": "Category 3, question 4",
+          "answer": "Answer 3.4"
+        },
+        {
+          "points": 500,
+          "question": "Category 3, question 5",
+          "answer": "Answer 3.5"
+        }
+      ]
+    },
+    {
+      "name": "Category 4",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Category 4, question 1",
+          "answer": "Answer 4.1"
+        },
+        {
+          "points": 200,
+          "question": "Category 4, question 2",
+          "answer": "Answer 4.2"
+        },
+        {
+          "points": 300,
+          "question": "Category 4, question 3",
+          "answer": "Answer 4.3"
+        },
+        {
+          "points": 400,
+          "question": "Category 4, question 4",
+          "answer": "Answer 4.4"
+        },
+        {
+          "points": 500,
+          "question": "Category 4, question 5",
+          "answer": "Answer 4.5"
+        }
+      ]
+    },
+    {
+      "name": "Category 5",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Category 5, question 1",
+          "answer": "Answer 5.1"
+        },
+        {
+          "points": 200,
+          "question": "Category 5, question 2",
+          "answer": "Answer 5.2"
+        },
+        {
+          "points": 300,
+          "question": "Category 5, question 3",
+          "answer": "Answer 5.3"
+        },
+        {
+          "points": 400,
+          "question": "Category 5, question 4",
+          "answer": "Answer 5.4"
+        },
+        {
+          "points": 500,
+          "question": "Category 5, question 5",
+          "answer": "Answer 5.5"
+        }
+      ]
+    }
+  ]
+}
