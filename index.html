@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeopardy</title>
+<style>
+  :root {
+    --board: #0b1f6b;
+    --tile: #12308f;
+    --tile-hover: #1a3fb0;
+    --used: #0a1a52;
+    --gold: #f2c94c;
+    --text: #ffffff;
+    --muted: #9aa6cf;
+    --bg: #050c2e;
+    --gap: 6px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid #3a4c94;
+    background: #16247a;
+    color: var(--text);
+    border-radius: 6px;
+    padding: 6px 12px;
+  }
+  button:hover { background: #22339c; }
+
+  #board {
+    flex: 1;
+    display: grid;
+    gap: var(--gap);
+    padding: 0 16px 12px;
+    min-height: 0;
+  }
+  .cat {
+    background: var(--board);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(13px, 1.6vw, 24px);
+    line-height: 1.15;
+    border-radius: 4px;
+  }
+  .cell {
+    background: var(--tile);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: clamp(22px, 3.6vw, 56px);
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .cell:hover { background: var(--tile-hover); }
+  .cell.used { background: var(--used); color: transparent; }
+  .cell.used:hover { color: #3a4c94; }
+  .cell.empty { background: transparent; cursor: default; }
+
+  #teams {
+    display: flex;
+    gap: 10px;
+    padding: 10px 16px 14px;
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+  .team {
+    background: var(--board);
+    border-radius: 6px;
+    padding: 8px 12px;
+    min-width: 150px;
+    flex: 1;
+    max-width: 260px;
+    text-align: center;
+    position: relative;
+  }
+  .team .name {
+    font-size: 18px;
+    outline: none;
+    border-bottom: 1px dashed transparent;
+  }
+  .team .name:focus { border-bottom-color: var(--muted); }
+  .team .score {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--gold);
+    outline: none;
+  }
+  .team .score.neg { color: #ff7a7a; }
+  .team .remove {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    border: none;
+    background: none;
+    color: var(--muted);
+    padding: 2px 6px;
+    display: none;
+  }
+  .team:hover .remove { display: block; }
+  #addTeam { min-width: 48px; font-size: 22px; }
+
+  #modal {
+    position: fixed;
+    inset: 0;
+    background: var(--board);
+    display: none;
+    flex-direction: column;
+    padding: 24px 32px;
+    z-index: 10;
+  }
+  #modal.open { display: flex; }
+  .m-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 20px;
+  }
+  .m-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    min-height: 0;
+    overflow: auto;
+    text-align: center;
+  }
+  .m-body > :first-child { margin-top: auto; }
+  .m-body > :last-child { margin-bottom: auto; }
+  #modal.revealed.both .m-body img { max-height: 28vh; }
+  #modal.revealed.both .m-text { font-size: clamp(20px, 2.6vw, 42px); }
+  .m-text {
+    font-size: clamp(24px, 3.4vw, 54px);
+    line-height: 1.25;
+    max-width: 1200px;
+    white-space: pre-line;
+  }
+  .m-answer .m-text { color: var(--gold); }
+  .m-body img {
+    max-width: 90%;
+    max-height: 45vh;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+  .m-answer { display: none; flex-direction: column; align-items: center; gap: 14px; }
+  .m-answer.show { display: flex; }
+  .m-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .award { display: flex; gap: 8px; flex-wrap: wrap; }
+  .award .grp { display: flex; }
+  .award .grp button:first-child { border-radius: 6px 0 0 6px; }
+  .award .grp button:last-child { border-radius: 0 6px 6px 0; border-left: none; }
+  .hint { color: var(--muted); font-size: 13px; padding: 0 16px 8px; }
+  #error { padding: 40px; font-size: 20px; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Jeopardy</h1>
+  <div>
+    <button id="newGame">New game</button>
+  </div>
+</header>
+
+<div id="error"></div>
+<div id="board"></div>
+<div id="teams"></div>
+<div class="hint">Click a tile to open it. Space: show answer. Esc: close. Click a team name or score to edit it.</div>
+
+<div id="modal">
+  <div class="m-top"><span id="mCat"></span><span id="mPts"></span></div>
+  <div class="m-body">
+    <div class="m-question">
+      <div class="m-text" id="mQ"></div>
+    </div>
+    <img id="mQImg" alt="">
+    <div class="m-answer" id="mA">
+      <div class="m-text" id="mAText"></div>
+      <img id="mAImg" alt="">
+    </div>
+  </div>
+  <div class="m-bottom">
+    <div class="award" id="award"></div>
+    <div>
+      <button id="reveal">Show answer</button>
+      <button id="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const SET = params.get("set") || "questions.json";
+const KEY = "jeopardy:" + SET;
+
+let data = null;
+let state = { used: {}, teams: [{ name: "Team 1", score: 0 }, { name: "Team 2", score: 0 }, { name: "Team 3", score: 0 }] };
+let current = null;
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && s.teams) state = s;
+  } catch (e) {}
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function renderBoard() {
+  const board = document.getElementById("board");
+  board.innerHTML = "";
+  const cats = data.categories;
+  const rows = Math.max(...cats.map(c => c.questions.length));
+  board.style.gridTemplateColumns = `repeat(${cats.length}, 1fr)`;
+  board.style.gridTemplateRows = `minmax(60px, auto) repeat(${rows}, 1fr)`;
+  cats.forEach(c => board.appendChild(el("div", "cat", c.name)));
+  for (let r = 0; r < rows; r++) {
+    cats.forEach((c, ci) => {
+      const q = c.questions[r];
+      if (!q) { board.appendChild(el("div", "cell empty")); return; }
+      const id = ci + "-" + r;
+      const cell = el("div", "cell" + (state.used[id] ? " used" : ""), q.points);
+      cell.onclick = () => openQ(ci, r);
+      board.appendChild(cell);
+    });
+  }
+}
+
+function renderTeams() {
+  const box = document.getElementById("teams");
+  box.innerHTML = "";
+  state.teams.forEach((t, i) => {
+    const card = el("div", "team");
+    const name = el("div", "name", t.name);
+    name.contentEditable = "true";
+    name.onblur = () => { t.name = name.textContent.trim() || "Team " + (i + 1); save(); renderAward(); };
+    name.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); name.blur(); } };
+    const score = el("div", "score" + (t.score < 0 ? " neg" : ""), t.score);
+    score.contentEditable = "true";
+    score.onblur = () => {
+      const v = parseInt(score.textContent.replace(/[^\d-]/g, ""), 10);
+      t.score = isNaN(v) ? t.score : v;
+      save(); renderTeams();
+    };
+    score.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); score.blur(); } };
+    const rm = el("button", "remove", "×");
+    rm.title = "Remove team";
+    rm.onclick = () => {
+      if (state.teams.length <= 1) return;
+      state.teams.splice(i, 1); save(); renderTeams();
+    };
+    card.append(rm, name, score);
+    box.appendChild(card);
+  });
+  const add = el("button", "", "+");
+  add.id = "addTeam";
+  add.title = "Add team";
+  add.onclick = () => { state.teams.push({ name: "Team " + (state.teams.length + 1), score: 0 }); save(); renderTeams(); };
+  box.appendChild(add);
+}
+
+function setImg(img, src) {
+  if (src) { img.src = src; img.style.display = ""; }
+  else { img.removeAttribute("src"); img.style.display = "none"; }
+}
+
+function openQ(ci, r) {
+  const c = data.categories[ci];
+  const q = c.questions[r];
+  current = { ci, r, q };
+  document.getElementById("mCat").textContent = c.name;
+  document.getElementById("mPts").textContent = q.points;
+  document.getElementById("mQ").textContent = q.question || "";
+  setImg(document.getElementById("mQImg"), q.questionImage);
+  document.getElementById("mAText").textContent = q.answer || "";
+  setImg(document.getElementById("mAImg"), q.answerImage);
+  document.getElementById("mA").classList.remove("show");
+  const m = document.getElementById("modal");
+  m.classList.remove("revealed");
+  m.classList.toggle("both", !!(q.questionImage && q.answerImage));
+  document.getElementById("reveal").textContent = "Show answer";
+  renderAward();
+  document.getElementById("modal").classList.add("open");
+}
+
+function renderAward() {
+  const box = document.getElementById("award");
+  box.innerHTML = "";
+  if (!current) return;
+  state.teams.forEach(t => {
+    const g = el("div", "grp");
+    const plus = el("button", "", t.name + " +");
+    const minus = el("button", "", "−");
+    plus.title = "Add " + current.q.points;
+    minus.title = "Subtract " + current.q.points;
+    plus.onclick = () => { t.score += Number(current.q.points) || 0; save(); renderTeams(); };
+    minus.onclick = () => { t.score -= Number(current.q.points) || 0; save(); renderTeams(); };
+    g.append(plus, minus);
+    box.appendChild(g);
+  });
+}
+
+function toggleAnswer() {
+  const a = document.getElementById("mA");
+  a.classList.toggle("show");
+  document.getElementById("modal").classList.toggle("revealed", a.classList.contains("show"));
+  document.getElementById("reveal").textContent = a.classList.contains("show") ? "Hide answer" : "Show answer";
+}
+
+function closeQ() {
+  if (!current) return;
+  state.used[current.ci + "-" + current.r] = true;
+  save();
+  current = null;
+  document.getElementById("modal").classList.remove("open");
+  renderBoard();
+}
+
+document.getElementById("reveal").onclick = toggleAnswer;
+document.getElementById("close").onclick = closeQ;
+document.getElementById("newGame").onclick = () => {
+  if (!confirm("Start a new game? Scores and used tiles will be reset.")) return;
+  state.used = {};
+  state.teams.forEach(t => t.score = 0);
+  save(); renderBoard(); renderTeams();
+};
+document.addEventListener("keydown", e => {
+  if (!current) return;
+  if (document.activeElement && document.activeElement.isContentEditable) return;
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleAnswer(); }
+  if (e.key === "Escape") closeQ();
+});
+
+load();
+fetch(SET, { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error(r.status + " " + r.statusText); return r.json(); })
+  .then(d => {
+    data = d;
+    if (d.title) { document.getElementById("title").textContent = d.title; document.title = d.title; }
+    renderBoard();
+    renderTeams();
+  })
+  .catch(err => {
+    const e = document.getElementById("error");
+    e.style.display = "block";
+    e.textContent = "Could not load " + SET + " (" + err.message + "). If you opened this file directly from your computer, use the GitHub Pages link instead.";
+  });
+</script>
+</body>
+</html>
