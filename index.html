@@ -160,7 +160,7 @@
   }
   .stack p {
     margin: 0;
-    max-width: 26em;
+    max-width: min(100%, max(26em, 1200px));
     white-space: pre-line;
     overflow-wrap: anywhere;
     text-wrap: balance;
@@ -488,12 +488,14 @@ function fitText() {
   setOpen(wasOpen);
 }
 
+const hasAnswer = () => !!(current.q.answer || current.q.answerImage);
+
 function setOpen(open) {
   current.open = open;
   $("sheet").classList.toggle("open", open);
   $("answer").hidden = !open;
   $("answerPic").hidden = !open || !current.q.answerImage || !!$("answerPic").dataset.bad;
-  $("reveal").textContent = open ? "Back to board" : "Show answer";
+  $("reveal").textContent = open ? "Back to board" : hasAnswer() ? "Show answer" : "Mark as played";
   $("back").hidden = open;
 }
 
@@ -541,7 +543,11 @@ function closeTile() {
   }
 }
 
-const advance = () => current.open ? closeTile() : reveal();
+function advance() {
+  if (!current.open) reveal();
+  else return closeTile();
+  if (!hasAnswer()) closeTile();
+}
 
 /* Teams */
 
@@ -675,7 +681,7 @@ $("newGame").onclick = () => $("askNew").showModal();
 
 $("reveal").onclick = e => { advance(); if (e.detail && current) $("stage").focus({ preventScroll: true }); };
 $("back").onclick = closeTile;
-$("sheet").onclick = () => { if (current && !current.open && !String(getSelection())) reveal(); };
+$("sheet").onclick = () => { if (current && !current.open && hasAnswer() && !String(getSelection())) reveal(); };
 
 if (document.fullscreenEnabled) {
   $("full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();

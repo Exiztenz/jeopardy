@@ -2,154 +2,152 @@
   "title": "Jeopardy",
   "categories": [
     {
-      "name": "Category 1",
+      "name": "Riyaziyyat",
       "questions": [
         {
           "points": 100,
-          "question": "Example with pictures: what shape is shown?",
-          "answer": "A triangle",
-          "questionImage": "images/example.svg",
-          "answerImage": "images/example.svg"
+          "question": "🟤+🌱 = ?",
+          "answer": "maraqlıdı"
         },
         {
           "points": 200,
-          "question": "Category 1, question 2",
-          "answer": "Answer 1.2"
+          "question": "qədim Hindistan alimləri qızların gözündə Zaurun reputasiyasını hesablayanda hansı rəqəmi kəşf eləyiblər?",
+          "answer": "Bu sualdan alacağın balın"
         },
         {
           "points": 300,
-          "question": "Category 1, question 3",
-          "answer": "Answer 1.3"
+          "question": "(Zaur + zeyqəm + bahadur + nicat + fuad) * 2 = ?",
+          "answer": "Fateh! <3 >.<"
         },
         {
           "points": 400,
-          "question": "Category 1, question 4",
-          "answer": "Answer 1.4"
+          "question": "©® + • + 7 = ?",
+          "answer": "El bicho ball knowledge"
         },
         {
           "points": 500,
-          "question": "Category 1, question 5",
-          "answer": "Answer 1.5"
+          "question": "Red herring / || Bəhram - Nicat || = ?",
+          "answer": "0 a Bölmək olmaz"
         }
       ]
     },
     {
-      "name": "Category 2",
+      "name": "Random",
       "questions": [
         {
           "points": 100,
-          "question": "Category 2, question 1",
-          "answer": "Answer 2.1"
+          "question": "Tsundere zeyqəm lokallaşdırılmış ad",
+          "answer": "Zeyqəmzəli"
         },
         {
           "points": 200,
-          "question": "Category 2, question 2",
-          "answer": "Answer 2.2"
+          "question": "Birazdan cibimden nə çıxaracam?",
+          "answer": "3 dene yummies!!!!"
         },
         {
           "points": 300,
-          "question": "Category 2, question 3",
-          "answer": "Answer 2.3"
+          "question": "Xana kruqu ortalama, kafi kişilərdən ibarət b kruq olsa idi adı nə olardı?",
+          "answer": "Mehmanxana"
         },
         {
           "points": 400,
-          "question": "Category 2, question 4",
-          "answer": "Answer 2.4"
+          "question": "3 3 6",
+          "answer": ""
         },
         {
           "points": 500,
-          "question": "Category 2, question 5",
-          "answer": "Answer 2.5"
+          "question": "Limitless! format ping ponga çevrilir, 6k dan hərhansı Dostuvun danışdığı hər qızın adı başına 100 xal, ilk ad çəkə bilməyən uduzur və -500 xal itirir. Sualı cavablandırmayıb Şərəfinizi qoruyaraq -1000 xal alma opisyonunu da tanıyıram, gör e gör ne aparicilar var zerife.",
+          "answer": ""
         }
       ]
     },
     {
-      "name": "Category 3",
+      "name": "Tarix",
       "questions": [
         {
           "points": 100,
-          "question": "Category 3, question 1",
-          "answer": "Answer 3.1"
+          "question": "Zaur Abbaszadə tərəfindən səsləndirilən, ldq tarixində ilk söyüş subtextli zarafat olduğu düşünülən cümləni səsləndirin.",
+          "answer": ""
         },
         {
           "points": 200,
-          "question": "Category 3, question 2",
-          "answer": "Answer 3.2"
+          "question": "6 qədim krallığın tarixən digər ölkələrin siyasi evliliklərinə qarışmayan, sülhədar və observant hökmdarlarına təqdim olunan bu taxtın rəsmin adı nədir?",
+          "answer": "Cuck throne"
         },
         {
           "points": 300,
-          "question": "Category 3, question 3",
-          "answer": "Answer 3.3"
+          "question": "6 qədim krallığ topraqlarının hardasa üçdə birini işğal eləməyi bacarmış və bu prosesdə geridönülməz zərər buraxmış general kimdir?",
+          "answer": "Günel the first"
         },
         {
           "points": 400,
-          "question": "Category 3, question 4",
-          "answer": "Answer 3.4"
+          "question": "Nicat hegomoniyasının hardasa çöküşünə gətirib çıxartmış 1v6 Grand rb kumpasının başlama meme indəki başlığı yazın və şəkildəki qardaşın 4 dənə xüsusiyyətini sayın.",
+          "answer": ""
         },
         {
           "points": 500,
-          "question": "Category 3, question 5",
-          "answer": "Answer 3.5"
+          "question": "Tarixən ən böyük transportasiya vasitələrindən biri olaraq istifadə olunan X, 2010 cu illərdə məhşur bir oyunu pisləmək üçün, 2020 ci illərdə isə digər bir oyunu udmaq üçün istifadə olunan əsas açar olmuşdur, X i tapın.",
+          "answer": "Horse"
         }
       ]
     },
     {
-      "name": "Category 4",
+      "name": "Bəhram",
       "questions": [
         {
           "points": 100,
-          "question": "Category 4, question 1",
-          "answer": "Answer 4.1"
+          "question": "dtomo",
+          "answer": "Dörd təkərim olsa maşın olardım"
         },
         {
           "points": 200,
-          "question": "Category 4, question 2",
-          "answer": "Answer 4.2"
+          "question": "Ən sevdiyim gifin sahibi olan Vince Mcmahon hansı kriminal qanun pozuntuları ilə haqsızcasına böhtanlanır? #Freemcmahon",
+          "answer": "Abuse, R*pe, Sex Trafficking, Reckless driving, Sexual misconduct, exploitative contracts etc."
         },
         {
           "points": 300,
-          "question": "Category 4, question 3",
-          "answer": "Answer 4.3"
+          "question": "Atamın çəkdiyi siqaret tam ad.",
+          "answer": "black ballı nazik"
         },
         {
           "points": 400,
-          "question": "Category 4, question 4",
-          "answer": "Answer 4.4"
+          "question": "The one and only true S tier | Best media consumer | Best aptis record | Content editor | Personal trainer | therapist | life coach | Star Collector | yaxşı günündə 15cm | personal English teacher | oman zarafatının müəllifi | zeyqəmin input chakralarını açan spiritualist | deluzinasiya və safsatastrofiya sözlərinin banisi | etc.\n\nOfficial records:\n30(gözləmləməbilir universe)-0 Zaur (kafa topu)\n30(gözləmlənəbilir kainat)-0 Nicat (kafa topu)\n15-5 Fateh (kafa topu)\n33-3 Bahadur (Boxing)\n5-0 bahadur fuad (PES 13)\n3-2 zaur zeyqem son deyqe asirtma qol (PES 21)",
+          "answer": "good boyyy"
         },
         {
           "points": 500,
-          "question": "Category 4, question 5",
-          "answer": "Answer 4.5"
+          "question": "Yarışma kontenti ping ponga çevrilir, 5 saniyə ərzində Bəhramın sahib olduğu fiziki xəstəlik/ əngəl/ ağrı/deficiency/dezavantaj adı çəkə bilməyən ilk kamanda uduzur. (Çəkilən X başına 100 xall, 500 default)",
+          "answer": "tebrikler"
         }
       ]
     },
     {
-      "name": "Category 5",
+      "name": "Töhvə",
       "questions": [
         {
           "points": 100,
-          "question": "Category 5, question 1",
-          "answer": "Answer 5.1"
+          "question": "Zeyqəmin gənəlliklə pis, xüsusi hallada isə ideal bir situasiyanı təsvir etmək üçün istifadə elədiyi cümlə",
+          "answer": "Sex on the beach"
         },
         {
           "points": 200,
-          "question": "Category 5, question 2",
-          "answer": "Answer 5.2"
+          "question": "Annasıyam onların mən, özüm oxumuşam onları",
+          "answer": "anna karenina"
         },
         {
           "points": 300,
-          "question": "Category 5, question 3",
-          "answer": "Answer 5.3"
+          "question": "☀️🤬✂️",
+          "answer": "ghuneslide bas khesirler !!!"
         },
         {
           "points": 400,
-          "question": "Category 5, question 4",
-          "answer": "Answer 5.4"
+          "question": "ala bu sualın cavabını qardaşa necə deyək?",
+          "answer": "bu sualı açan bahadurun kamandası deyilsə sualları düz, odursa səhv sayılır."
         },
         {
           "points": 500,
-          "question": "Category 5, question 5",
-          "answer": "Answer 5.5"
+          "question": "Եթե ավելի լավ ծրագիր չունես, ապա ընդհանրապես ծրագիր չունես",
+          "answer": "if you dont have a better plan, you dont have a plan at all. nice armenian quote"
         }
       ]
     }
