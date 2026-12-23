@@ -7,7 +7,8 @@
         {
           "points": 100,
           "question": "🟤+🌱 = ?",
-          "answer": "maraqlıdı"
+          "answer": "maraqlıdı",
+          "answerImage": "images/riyaziyyat-1.jpg"
         },
         {
           "points": 200,
@@ -22,7 +23,8 @@
         {
           "points": 400,
           "question": "©® + • + 7 = ?",
-          "answer": "El bicho ball knowledge"
+          "answer": "El bicho ball knowledge",
+          "answerImage": "images/riyaziyyat-4.jpg"
         },
         {
           "points": 500,
@@ -52,7 +54,7 @@
         {
           "points": 400,
           "question": "3 3 6",
-          "answer": ""
+          "answer": "qız qız peysər"
         },
         {
           "points": 500,
@@ -67,12 +69,13 @@
         {
           "points": 100,
           "question": "Zaur Abbaszadə tərəfindən səsləndirilən, ldq tarixində ilk söyüş subtextli zarafat olduğu düşünülən cümləni səsləndirin.",
-          "answer": ""
+          "answer": "Bir hefte altda oluruq bir hefte ustde"
         },
         {
           "points": 200,
           "question": "6 qədim krallığın tarixən digər ölkələrin siyasi evliliklərinə qarışmayan, sülhədar və observant hökmdarlarına təqdim olunan bu taxtın rəsmin adı nədir?",
-          "answer": "Cuck throne"
+          "answer": "Cuck throne",
+          "answerImage": "images/tarix-2.jpg"
         },
         {
           "points": 300,
@@ -81,8 +84,8 @@
         },
         {
           "points": 400,
-          "question": "Nicat hegomoniyasının hardasa çöküşünə gətirib çıxartmış 1v6 Grand rb kumpasının başlama meme indəki başlığı yazın və şəkildəki qardaşın 4 dənə xüsusiyyətini sayın.",
-          "answer": ""
+          "question": "Nicat hegomoniyasının hardasa çöküşünə gətirib çıxartmış 1v6 Grand rb kumpasının başlama meme indəki başlığı yazın və nicatın hansı 2 qrammatik xetaya yol verdiyini sadalayın.",
+          "answer": "bro chose the max difficulty\nchoosed → chose, seven deadly sins → the seven deadly sins"
         },
         {
           "points": 500,
@@ -107,7 +110,8 @@
         {
           "points": 300,
           "question": "Atamın çəkdiyi siqaret tam ad.",
-          "answer": "black ballı nazik"
+          "answer": "black ballı nazik",
+          "answerImage": "images/behram-3.jpg"
         },
         {
           "points": 400,
